@@ -7,7 +7,7 @@ CERN users can for example create a CERN web site [here](https://webservices.web
 
 ## Moving from AFS to EOS
 
-If you currently have an AFS website, you first need to set up a new `www` folder using CERNBox as described above. To copy the contents that are already hosted in your AFS webspace, use:
+If you currently have an AFS website, you first need to set up a new `www` folder using CERNBox as described above. To copy the contents that are already hosted in your AFS webspace, use (while connected to lxplus):
 ```
 rsync -av /afs/cern.ch/user/<initial>/<username>/www/* /eos/user/<initial>/<username>/www/
 ```
