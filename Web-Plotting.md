@@ -13,7 +13,7 @@ rsync -av /afs/cern.ch/user/<initial>/<username>/www/* /eos/user/<initial>/<user
 ```
 If you first want to make sure if everything will work fine on the new EOS website, go [here](https://webservices.web.cern.ch/webservices/Services/CreateNewSite/Default.aspx) and create a new EOS test site.
 
-Once HarryPlotter is updated to upload plots into the EOS webspace, there will be instructions here on how to turn your current AFS website into EOS.
+If your test site works fine and you're ready to turn your AFS website into EOS, go [here](https://webservices.web.cern.ch/webservices/Services/ManageSite/) and select your AFS website. In the toolbox on the left you are given the option to `Move to EOS`.
 
 ## Using HarryPlotter's web-plotting
 
