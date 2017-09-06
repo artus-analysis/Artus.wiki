@@ -1,6 +1,6 @@
 HarryPlotter can publish plots in a web gallery.
 
-## Setting up EOS website
+# Setting up EOS website
 
 First you need to make sure to have access to [CERNBox](https://cernbox.cern.ch/). Before you can create the website you should follow [these](https://cernbox.web.cern.ch/cernbox/en/web/personal_website_content.html#create_personal_space) steps on how to set up the required directory called `www`. 
 
@@ -23,7 +23,7 @@ If you also want people (including yourself) to be able to browse the directory 
 
 CERN users can, for example, create a CERN web site [here](https://webservices.web.cern.ch/webservices/Services/CreateNewSite/Default.aspx) (choose *EOS folder* as *Site type*). Supply the link of your `www` folder for creating your website.
 
-## Using HarryPlotter's web-plotting
+# Using HarryPlotter's web-plotting
 
 This functionality is configured by a set of environment variables or via the `--www-...` arguments of HarryPlotter. The defaults defined in [ini_harry_cmssw.sh](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/ini_harry_cmssw.sh) should already work for most users.
 
