@@ -5,7 +5,7 @@
 To check out (and compile) the environment, please run
 ```bash
 wget https://raw.githubusercontent.com/artus-analysis/Artus/master/HarryPlotter/scripts/setup_harry_cmssw747.sh
-source setup_harry_cmssw747.sh
+bash setup_harry_cmssw747.sh
 ```
 
 In every new shell, CMSSW (and HP) need to be initialised once by running
@@ -20,7 +20,7 @@ The command needs to be executed in this directory, because `cmsenv` needs to be
 To check out (and compile) the environment, please run
 ```bash
 wget https://raw.githubusercontent.com/artus-analysis/Artus/master/HarryPlotter/scripts/setup_harry_cmssw9211.sh
-source setup_harry_cmssw9211.sh
+bash setup_harry_cmssw9211.sh
 ```
 
 In every new shell, CMSSW (and HP) need to be initialised once by running
