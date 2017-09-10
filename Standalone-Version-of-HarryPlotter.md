@@ -11,7 +11,7 @@ source setup_harry_cmssw747.sh
 In every new shell, CMSSW (and HP) need to be initialised once by running
 ```
 cd <path/to/directory/containing/CMSSW_7_4_7>
-source CMSSW_7_4_7/src/Artus/master/HarryPlotter/scripts/setup_harry_cmssw747.sh
+source CMSSW_7_4_7/src/Artus/HarryPlotter/scripts/setup_harry_cmssw747.sh
 ```
 The command needs to be executed in this directory, because `cmsenv` needs to be called in `CMSSW_7_4_7/src/`.
 
@@ -26,7 +26,7 @@ source setup_harry_cmssw9211.sh
 In every new shell, CMSSW (and HP) need to be initialised once by running
 ```
 cd <path/to/directory/containing/CMSSW_9_2_11>
-source CMSSW_9_2_11/src/Artus/master/HarryPlotter/scripts/setup_harry_cmssw9211.sh
+source CMSSW_9_2_11/src/Artus/HarryPlotter/scripts/setup_harry_cmssw9211.sh
 ```
 The command needs to be executed in this directory, because `cmsenv` needs to be called in `CMSSW_9_2_11/src/`.
 
