@@ -1,3 +1,37 @@
+# Light-weight CMSSW Environment
+
+## CMSSW_7_4_7 with ROOT 6.02/05
+
+To check out (and compile) the environment, please run
+```bash
+wget https://raw.githubusercontent.com/artus-analysis/Artus/master/HarryPlotter/scripts/setup_harry_cmssw747.sh
+source setup_harry_cmssw747.sh
+```
+
+In every new shell, CMSSW (and HP) need to be initialised once by running
+```
+cd <path/to/directory/containing/CMSSW_7_4_7>
+source CMSSW_7_4_7/src/Artus/master/HarryPlotter/scripts/setup_harry_cmssw747.sh
+```
+The command needs to be executed in this directory, because `cmsenv` needs to be called in `CMSSW_7_4_7/src/`.
+
+## CMSSW_9_2_11 with ROOT 6.08/07
+
+To check out (and compile) the environment, please run
+```bash
+wget https://raw.githubusercontent.com/artus-analysis/Artus/master/HarryPlotter/scripts/setup_harry_cmssw9211.sh
+source setup_harry_cmssw9211.sh
+```
+
+In every new shell, CMSSW (and HP) need to be initialised once by running
+```
+cd <path/to/directory/containing/CMSSW_9_2_11>
+source CMSSW_9_2_11/src/Artus/master/HarryPlotter/scripts/setup_harry_cmssw9211.sh
+```
+The command needs to be executed in this directory, because `cmsenv` needs to be called in `CMSSW_9_2_11/src/`.
+
+This version currently has runtime problems in HP. Use the older version instead.
+
 # Sparse Checkout
 
 Not the complete Artus repository needs to be checked out. A sparce checkout of the relevant sub-packages is sufficient. To do the checkout in the current directory, do the following steps.
