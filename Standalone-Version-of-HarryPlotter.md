@@ -32,7 +32,9 @@ The command needs to be executed in this directory, because `cmsenv` needs to be
 
 This version currently has runtime problems in HP. Use the older version instead.
 
-# Sparse Checkout
+# Running HarryPlotter independent of CMSSW
+
+## Sparse Checkout
 
 Not the complete Artus repository needs to be checked out. A sparce checkout of the relevant sub-packages is sufficient. To do the checkout in the current directory, do the following steps.
 ```bash
@@ -41,7 +43,7 @@ bash harry_sparse_checkout.sh
 rm harry_sparse_checkout.sh
 ```
 
-# Initialisation
+## Initialisation
 
 In order to setup HarryPlotter, execute the following commands in every shell, where you want to use it.
 ```bash
