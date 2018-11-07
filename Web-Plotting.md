@@ -2,7 +2,7 @@ HarryPlotter can publish plots in a web gallery.
 
 # Setting up EOS website
 
-First you need to make sure to have access to [CERNBox](https://cernbox.cern.ch/). Before you can create the website you should follow [these](https://cernbox.web.cern.ch/cernbox/en/web/personal_website_content.html#create_personal_space) steps on how to set up the required directory called `www`. 
+First you need to make sure to have access to [CERNBox](https://cernbox.cern.ch/). Before you can create the website you should follow [these](https://cernbox-manual.web.cern.ch/cernbox-manual/en/web/personal_website_content.html) steps on how to set up the required directory called `www`. 
 
 ## Moving from AFS to EOS
 
