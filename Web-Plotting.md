@@ -33,15 +33,9 @@ The functionality is used via the `--www` argument of HarryPlotter. The link to 
 ```bash
 export HARRY_REMOTE_USER=your-cern-username
 ```
-Do it before running the [ini_KITHiggsToTauTauAnalysis.sh](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh) script to set up your working environment.
+Do it **before** running the [ini_KITHiggsToTauTauAnalysis.sh](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh) script to set up your working environment.
 
-**Note 2**: If you work in Aachen, also set the variable `HARRY_USERPC` manually:
-```bash
-export HARRY_USERPC=your-machine.rwth-aachen.de
-```
-As for the `HARRY_REMOTE_USER`, do it before running the [ini_KITHiggsToTauTauAnalysis.sh](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh) script.
-
-Don't forget for each shell to call 
+Don't forget for each shell to call:
 ```
 web_plotting_no_passwd
 ```
