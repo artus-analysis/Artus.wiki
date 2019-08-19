@@ -13,7 +13,7 @@ The input module `InputInteractive` can create ROOT histogram, graph and functio
  - `-w` or `--weights`
  - `--scale-factors`
 
-and their values define the mode of the module for a given input.
+and their values [define the mode](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/python/input_modules/inputinteractive.py#L128-L137) of the module for a given input.
 
 ### Histograms
 
