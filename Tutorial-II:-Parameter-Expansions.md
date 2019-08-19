@@ -1,4 +1,4 @@
-*This tutorial is based on the ROOT files generated in the [first step](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Reading-ROOT-Input-(1)#create-root-files-for-testing-purposes).*
+*This tutorial is based on the ROOT files generated in the [first step](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Introduction#create-root-files-for-testing-purposes).*
 
 Many parameters of HarryPlotter take lists of multiple elements as values, where the number of elements is not restricted. Two examples: Most of the parameters of the `InputRoot` module take as many elements as values as input objects have to be read in. Similarly, most of the plotting settings in the plot modules, e.g. `PlotRoot` take as many elements as values as objects have to be plotted. The `--help` option indicates clearly these list-type parameters by listing multiple possible values. The long forms of the parameter names also should contain the plural-"s".
 
