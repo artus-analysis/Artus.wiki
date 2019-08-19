@@ -132,10 +132,18 @@ Some examples:
 	[<img src="plots/profile_2d.png" alt="plots/profile_2d.png" width="48%"/>](plots/profile_2d.json)
 
 * #### Graphs
-	```
-	harry.py -h | grep " --tree-draw-options" -A 21
+	```bash
+	harry.py -h | grep " --tree-draw-options" -A 24
 	harry.py -i gaussians3.root -f gaussians1 -x Entry$ -y var0 --tree-draw-options TGraph -w "Entry$ < 20" --plot-modules PlotRoot -m PL
 	harry.py -i gaussians3.root -f gaussians1 -x Entry$:0.3 -y "var0:sqrt(abs(var0))" --tree-draw-options TGraphErrors -w "Entry$ < 20" --plot-modules PlotRoot -m P
 	```
 	[<img src="plots/graph.png" alt="plots/graph.png" width="48%"/>](plots/graph.json)
 	[<img src="plots/graph_errors.png" alt="plots/graph_errors.png" width="48%"/>](plots/graph_errors.json)
+
+* #### Proxies
+	```bash
+	harry.py -h | grep " --tree-draw-options" -A 27
+	harry.py -i gaussians.root -f gaussians -x "ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(var0, var1, var2, var3).Pt()" --tree-draw-option proxy --proxy-prefixes "#include <Math/LorentzVector.h>\n#include <Math/PtEtaPhiM4D.h>" --x-bins 10,0,10
+	# rm proxy_*
+	```
+	[<img src="plots/proxy.png" alt="plots/proxy.png" width="48%"/>](plots/proxy.json)

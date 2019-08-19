@@ -1,0 +1,21 @@
+{
+    "filename": "proxy", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "proxy_prefixes": [
+        "#include <Math/LorentzVector.h>\\n#include <Math/PtEtaPhiM4D.h>"
+    ], 
+    "tree_draw_options": [
+        "proxy"
+    ], 
+    "x_bins": [
+        "10,0,10"
+    ], 
+    "x_expressions": [
+        "ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(var0, var1, var2, var3).Pt()"
+    ]
+}
