@@ -1,0 +1,21 @@
+{
+    "filename": "dummy_histogram_2d_bin_contents", 
+    "input_modules": [
+        "InputInteractive"
+    ], 
+    "x_bins": [
+        "2,0.5,2.5"
+    ], 
+    "x_expressions": [
+        "1 1 2 2"
+    ], 
+    "y_bins": [
+        "2,0.5,2.5"
+    ], 
+    "y_expressions": [
+        "1 2 1 2"
+    ], 
+    "z_expressions": [
+        "1 2 3 4"
+    ]
+}

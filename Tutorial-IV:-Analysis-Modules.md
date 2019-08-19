@@ -4,7 +4,7 @@
 
 ## Fast creation of dummy inputs for testing
 
-The input module `InputInteractive` can create ROOT histogram, graph and function objects on the fly without any need for complicated input files. These objects are ideal for quickly checking the implementation and usage of analysis modules. The module is steered with a minimal set of parameters
+The input module `InputInteractive` can create ROOT histogram, graph and function objects on the fly without any need for complicated input files. These objects are ideal for quickly checking the implementation and usage of analysis modules. They might be less useful for real scientific work. The module is steered with a minimal set of parameters
 
  - `-x/y/z` or `--x/y/z-expressions`
  - `--x/y/z-bins`
@@ -28,6 +28,16 @@ Histograms are created if `--x-bins` is provided and the value of `-x` contains 
 	[<img src="plots/dummy_histogram_1d_fill.png" alt="plots/dummy_histogram_1d_fill.png" width="32%"/>](plots/dummy_histogram_1d_fill.json)
 	[<img src="plots/dummy_histogram_1d_weights.png" alt="plots/dummy_histogram_1d_weights.png" width="32%"/>](plots/dummy_histogram_1d_weights.json)
 	[<img src="plots/dummy_histogram_1d_bin_contents.png" alt="plots/dummy_histogram_1d_bin_contents.png" width="32%"/>](plots/dummy_histogram_1d_bin_contents.json)
+
+- 2D
+	```bash
+	harry.py --input-modules InputInteractive --x-bins 2,0.5,2.5 --y-bins 2,0.5,2.5 -x "1 1 2 2 2" -y "1 1 1 2 2" -w "1 1 1 1 0.5"
+	harry.py --input-modules InputInteractive --x-bins 2,0.5,2.5 --y-bins 2,0.5,2.5 -x "1 1 2 2" -y "1 2 1 2" -z "1 2 3 4"
+	```
+	[<img src="plots/dummy_histogram_2d_fill.png" alt="plots/dummy_histogram_2d_fill.png" width="48%"/>](plots/dummy_histogram_2d_fill.json)
+	[<img src="plots/dummy_histogram_2d_bin_contents.png" alt="plots/dummy_histogram_2d_bin_contents.png" width="48%"/>](plots/dummy_histogram_2d_bin_contents.json)
+
+- 3D: This module can fill 3D histograms in an analog way, but HarryPlotter is ont (yet) optimised for the display of 3D objects. However, these histograms can make sense in studies with further processing such as projections on one or two axes.
 
 ### Graphs
 
