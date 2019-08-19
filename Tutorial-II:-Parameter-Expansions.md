@@ -238,3 +238,46 @@ CRITICAL: Error getting ROOT object from file. Exiting. (inputroot.py: line 153)
 ```
 In other cases, the run of HarryPlotter is still well defined and does fail. However, a possible misconfiguration might be more difficult to notice without this warning.
 
+## Practical points
+
+### Link between multiple expansions
+
+Every module can (and usually does) implement its own parameter expansion. In most of the cases, these expansions only affect the parameters of the given module and are therefore independent of other parameter expansions.
+
+However, there is one important link between two parameter expansions: the one in the input and the plotting modules is linked via the `nicks` parameter. Input modules create a list of input objects saved together with their nicks. Before the plot module(s) is (are) called, analysis modules could add more objects with new nicks. Then for plotting a new parameter expansion is performed which is based on the plotting parameter and the final list of nicks.
+
+### Lists of lists as parameters
+
+By design, every HarryPlotter module can only be executed once per run. In order to implement the execution of multiple similar tasks in modules, many of them take list-type parameters for configuration and perform a loop over these lists. These list are usually configured as follows in bash
+```bash
+--parameter value1 value2 value3 ...
+```
+or in the JSON file
+```json
+{
+	"parameter" : [
+		"value1",
+		"value2",
+		"value3",
+		...
+	]
+}
+```
+
+It can be, that a single value for a module should be again a list of sub-values, but the python argument parser used to parse the bash arguments does not support lists of lists. In order to circumvent this, most (all?) HarryPlotter split these list-type values by whitespace and the configuration would look like
+```bash
+--parameter "sub-value1-1 sub-value1-2 sub-value1-3" "sub-value2-1 sub-value2-2" value3 ...
+```
+in bash or
+
+```json
+{
+	"parameter" : [
+		"sub-value1-1 sub-value1-2 sub-value1-3",
+		"sub-value2-1 sub-value2-2",
+		"value3",
+		...
+	]
+}
+```
+in JSON. Many parameters indicate this behaviour when the help contains the term "whitespace-separated".
