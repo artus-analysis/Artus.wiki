@@ -1,0 +1,18 @@
+{
+    "filename": "dummy_function_2d", 
+    "input_modules": [
+        "InputInteractive"
+    ], 
+    "markers": [
+        "COLZ"
+    ], 
+    "x_bins": [
+        "1000,-5,5"
+    ], 
+    "x_expressions": [
+        "x*y"
+    ], 
+    "y_bins": [
+        "1000,-5,5"
+    ]
+}

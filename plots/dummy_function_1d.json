@@ -1,0 +1,16 @@
+{
+    "filename": "dummy_function_1d", 
+    "input_modules": [
+        "InputInteractive"
+    ], 
+    "markers": [
+        "C"
+    ], 
+    "x_bins": [
+        "1000,-5,5"
+    ], 
+    "x_expressions": [
+        "x*x", 
+        "sqrt(abs(x))"
+    ]
+}

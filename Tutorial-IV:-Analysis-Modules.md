@@ -61,6 +61,18 @@ Graphs are created if at least `-x` and `-y` but no binning is provided.
 
 ### Functions
 
+Functions are created if a binning is provided and `-x` contains exactly one element or if no binning but no `-y` is provided. The function string must not contain any whitespaces in order not to get split up like entries in histograms. The binning is provided base on the common ROOT syntax and defines `<number of points to be drawn>,<lower boundary>,<upper boundary>`.
+
+- **TF1/2/3**:
+	```bash
+	harry.py --input-modules InputInteractive --x-bins "1000,-5,5" -x "x*x" "sqrt(abs(x))" -m C
+	harry.py --input-modules InputInteractive --x-bins "1000,-5,5" --y-bins "1000,-5,5" -x "x*y" -m COLZ
+	```
+	[<img src="plots/dummy_function_1d.png" alt="plots/dummy_function_1d.png" width="48%"/>](plots/dummy_function_1d.json)
+	[<img src="plots/dummy_function_2d.png" alt="plots/dummy_function_2d.png" width="48%"/>](plots/dummy_function_2d.json)
+	
+	This module can create 3D functions in an analog way, but HarryPlotter is ont (yet) optimised for the display of 3D objects.
+
 
 # Commonly used analysis modules
 
