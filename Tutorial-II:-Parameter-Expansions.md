@@ -250,7 +250,7 @@ However, there is one important link between two parameter expansions: the one i
 
 By design, every HarryPlotter module can only be executed once per run. In order to implement the execution of multiple similar tasks in modules, many of them take list-type parameters for configuration and perform a loop over these lists. These list are usually configured as follows in bash
 ```bash
---parameter value1 value2 value3 ...
+--parameter value1 value2 value3
 ```
 or in the JSON file
 ```json
@@ -258,15 +258,14 @@ or in the JSON file
 	"parameter" : [
 		"value1",
 		"value2",
-		"value3",
-		...
+		"value3"
 	]
 }
 ```
 
 It can be, that a single value for a module should be again a list of sub-values, but the python argument parser used to parse the bash arguments does not support lists of lists. In order to circumvent this, most (all?) HarryPlotter split these list-type values by whitespace and the configuration would look like
 ```bash
---parameter "sub-value1-1 sub-value1-2 sub-value1-3" "sub-value2-1 sub-value2-2" value3 ...
+--parameter "sub-value1-1 sub-value1-2 sub-value1-3" "sub-value2-1 sub-value2-2" value3
 ```
 in bash or
 
@@ -275,8 +274,7 @@ in bash or
 	"parameter" : [
 		"sub-value1-1 sub-value1-2 sub-value1-3",
 		"sub-value2-1 sub-value2-2",
-		"value3",
-		...
+		"value3"
 	]
 }
 ```
