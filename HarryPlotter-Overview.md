@@ -10,9 +10,9 @@ Structure of the HarryPlotter framework. The processing of input modules is foll
 
 # Tutorials
 
-1. [Reading ROOT Input](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Reading-ROOT-Input-(1))
+1. [Introduction](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Introduction)
 1. [Parameter Expansions](https://github.com/artus-analysis/Artus/wiki/Tutorial-II:-Parameter-Expansions)
-1. [Reading ROOT Input](https://github.com/artus-analysis/Artus/wiki/Tutorial-III:-Reading-ROOT-Input-(2))
+1. [Reading ROOT Input](https://github.com/artus-analysis/Artus/wiki/Tutorial-III:-Reading-ROOT-Input)
 1. [Analysis Modules](https://github.com/artus-analysis/Artus/wiki/Tutorial-IV:-Analysis-Modules)
 1. [Plotting with ROOT and MPL](https://github.com/artus-analysis/Artus/wiki/Tutorial-V:-Plotting-with-ROOT-and-MPL)
 1. [Advanced Plotting](https://github.com/artus-analysis/Artus/wiki/Tutorial-VI:-Advanced-Plotting)
