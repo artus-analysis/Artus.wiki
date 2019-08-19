@@ -5,12 +5,14 @@
 ## Fast creation of dummy inputs for testing
 
 The input module `InputInteractive` can create ROOT histogram, graph and function objects on the fly without any need for complicated input files. These objects are ideal for quickly checking the implementation and usage of analysis modules. The module is steered with a minimal set of parameters
+
  - `-x/y/z` or `--x/y/z-expressions`
  - `--x/y/z-bins`
  - `--x/y/z-errors`
  - `--x/y-errors-up`
  - `-w` or `--weights`
  - `--scale-factors`
+
 and their values define the mode of the module for a given input.
 
 ### Histograms
