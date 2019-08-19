@@ -1,0 +1,27 @@
+{
+    "filename": "dummy_graph_asymmerrors", 
+    "input_modules": [
+        "InputInteractive"
+    ], 
+    "markers": [
+        "P"
+    ], 
+    "x_errors": [
+        "0.5 0.5 0.5 0.5 0.5"
+    ], 
+    "x_errors_up": [
+        "0.7 0.7 0.7 0.7 0.7"
+    ], 
+    "x_expressions": [
+        "1 2 3 4 5"
+    ], 
+    "y_errors": [
+        "2 2 1 1 2"
+    ], 
+    "y_errors_up": [
+        "1 1 2 2 1"
+    ], 
+    "y_expressions": [
+        "5 3 1 2 4"
+    ]
+}

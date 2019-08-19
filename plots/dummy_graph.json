@@ -1,0 +1,15 @@
+{
+    "filename": "dummy_graph", 
+    "input_modules": [
+        "InputInteractive"
+    ], 
+    "markers": [
+        "LP"
+    ], 
+    "x_expressions": [
+        "1 2 3 4 5"
+    ], 
+    "y_expressions": [
+        "5 3 1 2 4"
+    ]
+}

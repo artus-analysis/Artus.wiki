@@ -13,13 +13,13 @@ The input module `InputInteractive` can create ROOT histogram, graph and functio
  - `-w` or `--weights`
  - `--scale-factors`
 
-and their values [define the mode](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/python/input_modules/inputinteractive.py#L128-L137) of the module for a given input.
+and their values [define the mode](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/python/input_modules/inputinteractive.py#L128-L137) of the module for a given input. The mode can be different for each input object.
 
 ### Histograms
 
-Histograms are created if `--x-bins` is provided and the value of `-x` contains more than one element (split by whitespaces).
+Histograms are created if `--x-bins` is provided and the value of `-x` contains more than one element (split by whitespaces). Currently, no profile histograms are supported at this level, but higher-dimension histograms can be profiled lateron in analysis modules.
 
-- 1D
+- **TH1D**:
 	```bash
 	harry.py --input-modules InputInteractive --x-bins 3,0.5,3.5 -x "1 2 3 2 1 2 3" "2 1 2" -m LINE
 	harry.py --input-modules InputInteractive --x-bins 3,0.5,3.5 -x "1 2 3 2 1" -w "0.5 1 2 0.5 1" -m E
@@ -29,7 +29,7 @@ Histograms are created if `--x-bins` is provided and the value of `-x` contains 
 	[<img src="plots/dummy_histogram_1d_weights.png" alt="plots/dummy_histogram_1d_weights.png" width="32%"/>](plots/dummy_histogram_1d_weights.json)
 	[<img src="plots/dummy_histogram_1d_bin_contents.png" alt="plots/dummy_histogram_1d_bin_contents.png" width="32%"/>](plots/dummy_histogram_1d_bin_contents.json)
 
-- 2D
+- **TH2D**:
 	```bash
 	harry.py --input-modules InputInteractive --x-bins 2,0.5,2.5 --y-bins 2,0.5,2.5 -x "1 1 2 2 2" -y "1 1 1 2 2" -w "1 1 1 1 0.5"
 	harry.py --input-modules InputInteractive --x-bins 2,0.5,2.5 --y-bins 2,0.5,2.5 -x "1 1 2 2" -y "1 2 1 2" -z "1 2 3 4"
@@ -37,9 +37,27 @@ Histograms are created if `--x-bins` is provided and the value of `-x` contains 
 	[<img src="plots/dummy_histogram_2d_fill.png" alt="plots/dummy_histogram_2d_fill.png" width="48%"/>](plots/dummy_histogram_2d_fill.json)
 	[<img src="plots/dummy_histogram_2d_bin_contents.png" alt="plots/dummy_histogram_2d_bin_contents.png" width="48%"/>](plots/dummy_histogram_2d_bin_contents.json)
 
-- 3D: This module can fill 3D histograms in an analog way, but HarryPlotter is ont (yet) optimised for the display of 3D objects. However, these histograms can make sense in studies with further processing such as projections on one or two axes.
+- **TH3D**: This module can fill 3D histograms in an analog way, but HarryPlotter is ont (yet) optimised for the display of 3D objects. However, these histograms can make sense in studies with further processing such as projections on one or two axes.
 
 ### Graphs
+
+Graphs are created if at least `-x` and `-y` but no binning is provided.
+
+- **TGraphErrors**:
+	```bash
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" -m LP --filename dummy_graph
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --y-errors "2 2 1 1 2" -m P --filename dummy_graph_errors
+	```
+	[<img src="plots/dummy_graph.png" alt="plots/dummy_graph.png" width="48%"/>](plots/dummy_graph.json)
+	[<img src="plots/dummy_graph.png" alt="plots/dummy_graph.png" width="48%"/>](plots/dummy_graph_errors.json)
+
+- **TGraphAsymmErrors**:
+	```bash
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --x-errors-up "0.7 0.7 0.7 0.7 0.7" --y-errors "2 2 1 1 2" --y-errors-up "1 1 2 2 1" -m P --filename dummy_graph_asymmerrors
+	```
+	[<img src="plots/dummy_graph_asymmerrors.png" alt="plots/dummy_graph_asymmerrors.png" width="48%"/>](plots/dummy_graph_asymmerrors.json)
+
+- **TGraph2DErrors**: This module can fill 3D graphs in an analog way, but HarryPlotter is ont (yet) optimised for the display of 3D objects.
 
 ### Functions
 
