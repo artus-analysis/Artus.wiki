@@ -11,7 +11,7 @@
 
 # [HarryPlotter](https://github.com/artus-analysis/Artus/wiki/HarryPlotter-Overview)
 
-- [Tutorial I: Reading ROOT Input](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Introduction)
+- [Tutorial I: Introduction](https://github.com/artus-analysis/Artus/wiki/Tutorial-I:-Introduction)
 - [Tutorial II: Parameter Expansions](https://github.com/artus-analysis/Artus/wiki/Tutorial-II:-Parameter-Expansions)
 - [Tutorial III: Reading ROOT Input](https://github.com/artus-analysis/Artus/wiki/Tutorial-III:-Reading-ROOT-Input)
 - [Tutorial IV: Analysis Modules](https://github.com/artus-analysis/Artus/wiki/Tutorial-IV:-Analysis-Modules)
