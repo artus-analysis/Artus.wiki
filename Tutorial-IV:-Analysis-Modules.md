@@ -45,15 +45,15 @@ Graphs are created if at least `-x` and `-y` but no binning is provided.
 
 - **TGraphErrors**:
 	```bash
-	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" -m LP --filename dummy_graph
-	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --y-errors "2 2 1 1 2" -m P --filename dummy_graph_errors
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" -m LP
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --y-errors "2 2 1 1 2" -m P
 	```
 	[<img src="plots/dummy_graph.png" alt="plots/dummy_graph.png" width="48%"/>](plots/dummy_graph.json)
-	[<img src="plots/dummy_graph.png" alt="plots/dummy_graph.png" width="48%"/>](plots/dummy_graph_errors.json)
+	[<img src="plots/dummy_graph_errors.png" alt="plots/dummy_graph_errors.png" width="48%"/>](plots/dummy_graph_errors.json)
 
 - **TGraphAsymmErrors**:
 	```bash
-	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --x-errors-up "0.7 0.7 0.7 0.7 0.7" --y-errors "2 2 1 1 2" --y-errors-up "1 1 2 2 1" -m P --filename dummy_graph_asymmerrors
+	harry.py --input-modules InputInteractive -x "1 2 3 4 5" -y "5 3 1 2 4" --x-errors "0.5 0.5 0.5 0.5 0.5" --x-errors-up "0.7 0.7 0.7 0.7 0.7" --y-errors "2 2 1 1 2" --y-errors-up "1 1 2 2 1" -m P
 	```
 	[<img src="plots/dummy_graph_asymmerrors.png" alt="plots/dummy_graph_asymmerrors.png" width="48%"/>](plots/dummy_graph_asymmerrors.json)
 
