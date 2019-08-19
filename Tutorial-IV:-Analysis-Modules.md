@@ -25,9 +25,9 @@ Histograms are created if `--x-bins` is provided and the value of `-x` contains 
 	harry.py --input-modules InputInteractive --x-bins 3,0.5,3.5 -x "1 2 3 2 1" -w "0.5 1 2 0.5 1" -m E
 	harry.py --input-modules InputInteractive --x-bins 3,0.5,3.5 -x "1 2 3" -y "3 2 1" --y-errors "2 1 0.5" -m E
 	```
-	[<img src="plots/dummy_histogram_1d_fill.png" alt="plots/dummy_histogram_1d_fill.png" width="33%"/>](plots/dummy_histogram_1d_fill.json)
-	[<img src="plots/dummy_histogram_1d_weights.png" alt="plots/dummy_histogram_1d_weights.png" width="33%"/>](plots/dummy_histogram_1d_weights.json)
-	[<img src="plots/dummy_histogram_1d_bin_contents.png" alt="plots/dummy_histogram_1d_bin_contents.png" width="33%"/>](plots/dummy_histogram_1d_bin_contents.json)
+	[<img src="plots/dummy_histogram_1d_fill.png" alt="plots/dummy_histogram_1d_fill.png" width="32%"/>](plots/dummy_histogram_1d_fill.json)
+	[<img src="plots/dummy_histogram_1d_weights.png" alt="plots/dummy_histogram_1d_weights.png" width="32%"/>](plots/dummy_histogram_1d_weights.json)
+	[<img src="plots/dummy_histogram_1d_bin_contents.png" alt="plots/dummy_histogram_1d_bin_contents.png" width="32%"/>](plots/dummy_histogram_1d_bin_contents.json)
 
 ### Graphs
 
