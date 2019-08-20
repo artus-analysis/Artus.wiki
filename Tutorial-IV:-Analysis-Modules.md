@@ -134,8 +134,8 @@ There are two (or more) modules that perform additions of histograms: `AddHistog
 harry.py --analysis-modules AddHistograms --add-nicks "nick0 nick1" --add-result-nicks result -i gaussians.root -f gaussians -x var1 var2 # sum
 harry.py --analysis-modules AddHistograms --add-nicks "nick0 nick1" --add-scale-factors "1 -1" --add-result-nicks result -i gaussians.root -f gaussians -x var1 var2 # difference
 ```
-[<img src="plots/sum_1.png" alt="plots/sum_1.png" width="32%"/>](plots/sum_1.json)
-[<img src="plots/sum_2.png" alt="plots/sum_2.png" width="32%"/>](plots/sum_2.json)
+[<img src="plots/sum_1.png" alt="plots/sum_1.png" width="48%"/>](plots/sum_1.json)
+[<img src="plots/sum_2.png" alt="plots/sum_2.png" width="48%"/>](plots/sum_2.json)
 
 Note, that the histograms to be added up in one iteration need to be passed as a single element to `--add-nicks`. The nicks are internally then splitted by whitespaces. Via the `--add-scale-factors` option also subtractions of histograms are supported.
 
