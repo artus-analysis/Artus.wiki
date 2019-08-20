@@ -81,7 +81,7 @@ All available analysis modules are shown with
 harry.py --list-available-modules
 harry.py --li # the python argument parser completes long arguments in case the mapping is unique
 ```
-together with some help. Many modules that operate on two or all input histograms provide meaningful default parameters for the input nicks lits.
+together with some help. Many modules that operate on two or all input histograms provide meaningful default parameters for the input nicks lits. As always, use `--log-level debug` to inspect what HarryPlotter is really doing.
 
 Modules usually add options to the argument parser of HarryPlotter. Their help is only available for modules that are added to a given run.
 ```bash
@@ -113,13 +113,16 @@ harry.py ... --log-level debug | grep -i "final order"
 There are two (or more) modules that perform divisions of histograms: `Ratio` and `Divide`. They perform more or less the same task. The main reason for having two modules is that one might have to perform in a single run first a division of histograms, then do something with these ratios in another modules and then again divide its outputs. In the current design this would not be possible with a single module.
 
 ```bash
-harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2
+harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2 # use meaningful default parameters.
 harry.py --analysis-modules Ratio --ratio-numerator-nicks nick0 nick1 --ratio-denominator-nicks nick1 nick0 --ratio-result-nicks ratio1 ratio2 -i gaussians.root -f gaussians -x var1 var2
 harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2 --subplot-nicks xyz # put ratio histogram into the upper plot by not letting its nick match with the one in --subplot-nicks.
 ```
 [<img src="plots/ratio_1.png" alt="plots/ratio_1.png" width="32%"/>](plots/ratio_1.json)
 [<img src="plots/ratio_2.png" alt="plots/ratio_2.png" width="32%"/>](plots/ratio_2.json)
 [<img src="plots/ratio_3.png" alt="plots/ratio_3.png" width="32%"/>](plots/ratio_3.json)
+
+There are options on how to treat the uncertainties on numerator and denominator in the resulting histogram, see `-h` for details. These modules can also divide Graphs (in case where it makes sense) and histograms with different binnings, where the finer binning is taken for the resulting histogram.
+
 
 ## Sum of histograms
 
