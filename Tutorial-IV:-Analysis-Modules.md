@@ -88,6 +88,8 @@ Modules usually add options to the argument parser of HarryPlotter. Their help i
 harry.py --analysis-modules <module> -h
 ```
 
+The sequence of analysis modules matters and defines the run of HarryPlotter. The sequence in list type parameters of course also matters. But the sequence of parameters in general does not have an impact on the HarryPlotter run.
+
 Many modules take lists as parameters in order to perform similar tasks of multiple inputs and to produce a set of new (or overwritten) ROOT objects. These new objects are sometimes appended to the end of the list of nicks and sometimes close to the nicks of the inputs in a given iteration. This has to be considered when configuring the subsequent plotting modules. The final order of nicks to be plotted is inpected via the following debug output.
 ```bash
 harry.py ... --log-level debug | grep -i "final order"
@@ -125,6 +127,18 @@ There are options on how to treat the uncertainties on numerator and denominator
 
 
 ## Sum of histograms
+
+There are two (or more) modules that perform additions of histograms: `AddHistograms` and `SumOfHistograms`. They perform more or less the same task. The main reason for having two modules is that one might have to perform in a single run first an addition of histograms, then do something with these sums in another modules and then again sum up its outputs. In the current design this would not be possible with a single module.
+
+```bash
+harry.py --analysis-modules AddHistograms --add-nicks "nick0 nick1" --add-result-nicks result -i gaussians.root -f gaussians -x var1 var2 # sum
+harry.py --analysis-modules AddHistograms --add-nicks "nick0 nick1" --add-scale-factors "1 -1" --add-result-nicks result -i gaussians.root -f gaussians -x var1 var2 # difference
+```
+[<img src="plots/sum_1.png" alt="plots/sum_1.png" width="32%"/>](plots/sum_1.json)
+[<img src="plots/sum_2.png" alt="plots/sum_2.png" width="32%"/>](plots/sum_2.json)
+
+Note, that the histograms to be added up in one iteration need to be passed as a single element to `--add-nicks`. The nicks are internally then splitted by whitespaces. Via the `--add-scale-factors` option also subtractions of histograms are supported.
+
 
 ## Fitting functions to histograms
 

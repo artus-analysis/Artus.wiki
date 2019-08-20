@@ -1,0 +1,25 @@
+{
+    "add_nicks": [
+        "nick0 nick1"
+    ], 
+    "add_result_nicks": [
+        "result"
+    ], 
+    "add_scale_factors": [
+        "1 -1"
+    ], 
+    "analysis_modules": [
+        "AddHistograms"
+    ], 
+    "filename": "sum_2", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ]
+}
