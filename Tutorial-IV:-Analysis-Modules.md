@@ -81,16 +81,54 @@ All available analysis modules are shown with
 harry.py --list-available-modules
 harry.py --li # the python argument parser completes long arguments in case the mapping is unique
 ```
+together with some help. Many modules that operate on two or all input histograms provide meaningful default parameters for the input nicks lits.
+
+Modules usually add options to the argument parser of HarryPlotter. Their help is only available for modules that are added to a given run.
+```bash
+harry.py --analysis-modules <module> -h
+```
+
+Many modules take lists as parameters in order to perform similar tasks of multiple inputs and to produce a set of new (or overwritten) ROOT objects. These new objects are sometimes appended to the end of the list of nicks and sometimes close to the nicks of the inputs in a given iteration. This has to be considered when configuring the subsequent plotting modules. The final order of nicks to be plotted is inpected via the following debug output.
+```bash
+harry.py ... --log-level debug | grep -i "final order"
+```
 
 ## Normalisation of histograms
 
+- **Normalisation to unity integral**: this module normalizes *all* histograms to unity integral. It has no options.
+	```bash
+	harry.py --analysis-modules NormalizeToUnity -i gaussians.root -f gaussians -x var1 var2
+	```
+
+- **Divide bin contents by bin widths**: this module comes in handy when plotting histograms with non-equidistant binning in a non-distorted way.
+	```bash
+	harry.py --analysis-modules NormalizeByBinWidth -i gaussians.root -f gaussians -x var1 var2 --x-bins "0 1 2 3 4 6 8 10"
+	```
+
+[<img src="plots/normalize_unity.png" alt="plots/normalize_unity.png" width="48%"/>](plots/normalize_unity.json)
+[<img src="plots/normalize_bin_width.png" alt="plots/normalize_bin_width.png" width="48%"/>](plots/normalize_bin_width.json)
+
 ## Ratios of histograms
+
+There are two (or more) modules that perform divisions of histograms: `Ratio` and `Divide`. They perform more or less the same task. The main reason for having two modules is that one might have to perform in a single run first a division of histograms, then do something with these ratios in another modules and then again divide its outputs. In the current design this would not be possible with a single module.
+
+```bash
+harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2
+harry.py --analysis-modules Ratio --ratio-numerator-nicks nick0 nick1 --ratio-denominator-nicks nick1 nick0 --ratio-result-nicks ratio1 ratio2 -i gaussians.root -f gaussians -x var1 var2
+harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2 --subplot-nicks xyz # put ratio histogram into the upper plot by not letting its nick match with the one in --subplot-nicks.
+```
+[<img src="plots/ratio_1.png" alt="plots/ratio_1.png" width="32%"/>](plots/ratio_1.json)
+[<img src="plots/ratio_2.png" alt="plots/ratio_2.png" width="32%"/>](plots/ratio_2.json)
+[<img src="plots/ratio_3.png" alt="plots/ratio_3.png" width="32%"/>](plots/ratio_3.json)
 
 ## Sum of histograms
 
 ## Fitting functions to histograms
 
 ## Efficiencies and cuts
+
+
+## `ExportRoot` plot module
 
 
 # Implementing new analysis modules

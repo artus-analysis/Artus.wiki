@@ -1,0 +1,19 @@
+{
+    "analysis_modules": [
+        "NormalizeByBinWidth"
+    ], 
+    "filename": "normalize_bin_width", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "x_bins": [
+        "0 1 2 3 4 6 8 10"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ]
+}

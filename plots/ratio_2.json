@@ -1,0 +1,28 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "filename": "ratio_2", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "ratio_denominator_nicks": [
+        "nick1", 
+        "nick0"
+    ], 
+    "ratio_numerator_nicks": [
+        "nick0", 
+        "nick1"
+    ], 
+    "ratio_result_nicks": [
+        "ratio1", 
+        "ratio2"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ]
+}

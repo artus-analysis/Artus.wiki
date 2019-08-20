@@ -1,0 +1,16 @@
+{
+    "analysis_modules": [
+        "NormalizeToUnity"
+    ], 
+    "filename": "normalize_unity", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ]
+}

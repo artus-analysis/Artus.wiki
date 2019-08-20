@@ -1,0 +1,19 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "filename": "ratio_3", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "subplot_nicks": [
+        "xyz"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ]
+}
