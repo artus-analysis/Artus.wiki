@@ -26,7 +26,12 @@
 
 ### Binning options
 
+
 ### Profiling options
+
+
+### Proxy options
+
 
 
 ## Graphs

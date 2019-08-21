@@ -125,6 +125,7 @@ harry.py --analysis-modules Ratio -i gaussians.root -f gaussians -x var1 var2 --
 
 There are options on how to treat the uncertainties on numerator and denominator in the resulting histogram, see `-h` for details. These modules can also divide Graphs (in case where it makes sense) and histograms with different binnings, where the finer binning is taken for the resulting histogram.
 
+If you need a proper uncertainty estimation for ratios (e.g. Clopper-Pearson confidence intervals), then you should have a look at the module `Efficiency`, which uses the [constructor of TGraphAsymmErrors](https://root.cern.ch/root/html534/TGraphAsymmErrors.html#TGraphAsymmErrors:TGraphAsymmErrors@8) for the [division](https://root.cern.ch/root/html534/TGraphAsymmErrors.html#TGraphAsymmErrors:Divide).
 
 ## Sum of histograms
 
@@ -154,7 +155,14 @@ Plotting of results is not yet really optimised. Fit results are printed in the 
 
 ```bash
 harry.py -i gaussians.root -f gaussians -x var1 var2 --x-bins 100,-5,15 -m LINE --labels sigal background --legend
+harry.py --analysis-modules CutEfficiency --cut-efficiency-sig-nicks sig_noplot --cut-efficiency-bkg-nicks bkg_noplot --cut-efficiency-modes sigEff bkgEff sigRej bkgRej --cut-efficiency-nicks sigEff bkgEff sigRej bkgRej  -i gaussians.root -f gaussians -x var1 var2 --nicks sig_noplot bkg_noplot --x-bins 100,-5,15 -m LINE --labels sigEff bkgEff sigRej bkgRej --legend -m L --y-label Efficiency
+harry.py --analysis-modules CutEfficiency --cut-efficiency-sig-nicks sig_noplot --cut-efficiency-bkg-nicks bkg_noplot --cut-efficiency-modes sigEffVsBkgEff sigEffVsBkgRej sigRejVsBkgEff sigRejVsBkgRej --cut-efficiency-nicks sigEffVsBkgEff sigEffVsBkgRej sigRejVsBkgEff sigRejVsBkgRej -i gaussians.root -f gaussians -x var1 var2 --nicks sig_noplot bkg_noplot --x-bins 100,-5,15 -m LINE --labels sigEffVsBkgEff sigEffVsBkgRej sigRejVsBkgEff sigRejVsBkgRej --legend -m L --x-label Background --y-label Signal
 ```
+[<img src="plots/efficiencies_1.png" alt="plots/efficiencies_1.png" width="32%"/>](plots/efficiencies_1.json)
+[<img src="plots/efficiencies_2.png" alt="plots/efficiencies_2.png" width="32%"/>](plots/efficiencies_2.json)
+[<img src="plots/efficiencies_3.png" alt="plots/efficiencies_3.png" width="32%"/>](plots/efficiencies_3.json)
+
+There are many more options. Look at them with `-h`.
 
 
 ## `ExportRoot` plot module

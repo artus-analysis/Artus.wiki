@@ -1,0 +1,27 @@
+{
+    "analysis_modules": [
+        "FunctionFit"
+    ], 
+    "filename": "histogram_fit", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "function_fit": [
+        "nick0"
+    ], 
+    "function_nicknames": [
+        "function"
+    ], 
+    "function_parameters": [
+        "1 0 1"
+    ], 
+    "functions": [
+        "gaus"
+    ], 
+    "x_expressions": [
+        "var1"
+    ]
+}

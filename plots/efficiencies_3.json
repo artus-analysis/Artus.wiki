@@ -1,0 +1,53 @@
+{
+    "analysis_modules": [
+        "CutEfficiency"
+    ], 
+    "cut_efficiency_bkg_nicks": [
+        "bkg_noplot"
+    ], 
+    "cut_efficiency_modes": [
+        "sigEffVsBkgEff", 
+        "sigEffVsBkgRej", 
+        "sigRejVsBkgEff", 
+        "sigRejVsBkgRej"
+    ], 
+    "cut_efficiency_nicks": [
+        "sigEffVsBkgEff", 
+        "sigEffVsBkgRej", 
+        "sigRejVsBkgEff", 
+        "sigRejVsBkgRej"
+    ], 
+    "cut_efficiency_sig_nicks": [
+        "sig_noplot"
+    ], 
+    "filename": "efficiencies_3", 
+    "files": [
+        "gaussians.root"
+    ], 
+    "folders": [
+        "gaussians"
+    ], 
+    "labels": [
+        "sigEffVsBkgEff", 
+        "sigEffVsBkgRej", 
+        "sigRejVsBkgEff", 
+        "sigRejVsBkgRej"
+    ], 
+    "legend": [], 
+    "markers": [
+        "L"
+    ], 
+    "nicks": [
+        "sig_noplot", 
+        "bkg_noplot"
+    ], 
+    "x_bins": [
+        "100,-5,15"
+    ], 
+    "x_expressions": [
+        "var1", 
+        "var2"
+    ], 
+    "x_label": "Background", 
+    "y_label": "Signal"
+}
