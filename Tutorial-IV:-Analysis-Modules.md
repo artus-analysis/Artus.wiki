@@ -142,7 +142,19 @@ Note, that the histograms to be added up in one iteration need to be passed as a
 
 ## Fitting functions to histograms
 
+```bash
+harry.py --analysis-modules FunctionFit --functions gaus --function-nicknames function --function-parameters "1 0 1" --function-fit nick0 -i gaussians.root -f gaussians -x var1
+```
+[<img src="plots/histogram_fit.png" alt="plots/histogram_fit.png" width="48%"/>](plots/histogram_fit.json)
+
+Plotting of results is not yet really optimised. Fit results are printed in the terminal.
+
+
 ## Efficiencies and cuts
+
+```bash
+harry.py -i gaussians.root -f gaussians -x var1 var2 --x-bins 100,-5,15 -m LINE --labels sigal background --legend
+```
 
 
 ## `ExportRoot` plot module
