@@ -28,10 +28,10 @@
         "gaussians"
     ], 
     "labels": [
-        "sigEff", 
-        "bkgEff", 
+        "bkgRej", 
         "sigRej", 
-        "bkgRej"
+        "bkgEff", 
+        "sigEff"
     ], 
     "legend": [], 
     "markers": [
