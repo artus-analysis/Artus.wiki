@@ -44,7 +44,7 @@ multiplots_from_json_configs.py -j <JSON file 1> [<JSON file 2> ...] -n <number 
 (For the Higgs-community, there is a pendant called `makePlots_jsonConfigs.py`.)
 
 
-## Simple parallel plotting
+## Simple parallelizing tools
 
 Artus contains two scripts to easily parallelise the execution of simple bash commands: `runParallel.py` for running parallel processes on the current machine and `batchSubmission.py` for submitting batch jobs with [grid-control](https://grid-control.github.io/). They have the same interface that can be inspected with `-h`. It is possible to simply pipe multiple commands into these scripts. The `-b` option of the `batchSubmission.py` script takes the same values as the same option in the Artus wrapper script, e.g. `rwthcondor` or `naf`.
 
