@@ -24,13 +24,57 @@ harry.py ... --log-level debug | grep cache
 
 ## Re-plotting from single JSON file
 
+Together with the plotted graphics (or ROOT) files HarryPlotter stores the full JSON configuration that was used to create this plot under the same name with the extension `.json`. These files can be used to re-do plots easily:
+```bash
+harry.py -j <JSON file> [<more arguments from HarryPlotter>]
+```
+You can even add more arguments from HarryPlotter to this call in case you want to overwrite settings in the JSON file or add new settings.
+
+Re-plotting this way of course only works when the input files are still available (at the same location) and *if the interface to HarryPlotter (program arguements)* and the internal logics/behaviour *do not change over time*. In order to keep this functionality reasonably working it is adviced for developers to *maintain backward compatibility wherever possible.*
+
+When using [webplotting](https://github.com/artus-analysis/Artus/wiki/Web-Plotting) (`--www`), HarryPlotter saves outputs in a folder structure containing the current date. (This behaviour can also be overwritten, see `-h`.) This is a very easy way to archieve plots that should later go into scientific documents (theses, papers, ...)
 
 
 ## Re-plotting from multiple JSON files
 
+Re-plotting from multiple JSON files can be easily done in one go by using the following command:
+```bash
+multiplots_from_json_configs.py -j <JSON file 1> [<JSON file 2> ...] -n <number of parallel processes> -a " <more arguments from HarryPlotter>"
+```
+(For the Higgs-community, there is a pendant called `makePlots_jsonConfigs.py`.)
 
 
 ## Simple parallel plotting
+
+Artus contains two scripts to easily parallelise the execution of simple bash commands: `runParallel.py` for running parallel processes on the current machine and `batchSubmission.py` for submitting batch jobs with [grid-control](https://grid-control.github.io/). They have the same interface that can be inspected with `-h`. It is possible to simply pipe multiple commands into these scripts. The `-b` option of the `batchSubmission.py` script takes the same values as the same option in the Artus wrapper script, e.g. `rwthcondor` or `naf`.
+
+Some examples where this could be useful for plotting:
+
+1. 
+	```bash
+	for FOLDER in `get_root_file_content.py gaussians3.root | sed -e "s@ (TTree)@@g"`; \
+	do \
+		echo harry.py -i gaussians3.root -f ${FOLDER} -x var0 --filename ${FOLDER}_var0; \
+	done | runParallel.py -n 3
+	```
+
+2. 
+	```bash
+	for BRANCH in `harry.py -i gaussians.root -f gaussians -q | grep Double_t | sed -e "s@ (Double_t)@@g"`;
+	do \
+		echo harry.py -i gaussians.root -f gaussians -x ${BRANCH}; \
+	done | runParallel.py -n 5
+	```
+
+3. 
+	```bash
+	for CUT in {1..8}; \
+	do \
+		echo harry.py -i gaussians.root -f gaussians -x var0 -w "\"(var1>=${CUT})*(var1<${CUT}+1)\"" --filename var1_cut_var0_${CUT}; \
+	done | runParallel.py -n 8
+	```
+
+These scripts can of course also parallelise other (mostly arbitrary) bash commands.
 
 
 # Plotting in scripts
