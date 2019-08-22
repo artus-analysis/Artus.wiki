@@ -146,4 +146,4 @@ Some examples:
 	harry.py -i gaussians.root -f gaussians -x "ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(var0, var1, var2, var3).Pt()" --tree-draw-option proxy --proxy-prefixes "#include <Math/LorentzVector.h>\n#include <Math/PtEtaPhiM4D.h>" --x-bins 10,0,10
 	# rm proxy_*
 	```
-	[<img src="plots/proxy.png" alt="plots/proxy.png" width="48%"/>](plots/proxy.json)
+	[<img src="plots/proxy_lv.png" alt="plots/proxy_lv.png" width="48%"/>](plots/proxy_lv.json)
