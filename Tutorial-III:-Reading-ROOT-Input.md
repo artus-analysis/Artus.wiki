@@ -82,6 +82,11 @@ There are two important use cases for this option:
 			// read in histogram(s) here
 			// histogram = ...
 		}
+		~ScaleFactors()
+		{
+			delete histogram;
+			histogram = nullptr;
+		}
 		
 		double GetScaleFactor(double pt)
 		{
