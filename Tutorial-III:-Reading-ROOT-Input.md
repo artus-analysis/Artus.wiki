@@ -37,7 +37,7 @@ The ROOT function [`TTree::Draw`](https://root.cern.ch/doc/master/classTTree.htm
 There are two important use cases for this option:
 1. #### Calculations with high-level objects:
 	
-	A frequent use case is a calculation based on LorentzVector (LV) objects. As an example, at tree containing two LV-type objects is considered here:
+	A frequent use case is a calculation based on LorentzVector (LV) objects. As an example, a tree containing two LV-type objects is considered here:
 	```bash
 	harry.py -i <file.root> -f <path/to/tree> -q | grep -e lep.LV
 	```
@@ -54,12 +54,22 @@ There are two important use cases for this option:
 	The expression `*lep1LV.obj.GetPtr()` is needed in order to access the `ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float> >` type object, which is wrapped like this by the `TTree::MakeProxy` function. This is equivalent to filling LV vector objects on-the-fly:
 	```bash
 	harry.py -i <file.root> -f <path/to/tree> --tree-draw-options proxy --x-bins <binning> \
-		-x "(ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(lep1LV->Pt(),lep1LV->Eta(),lep1LV->Phi(),lep1LV->M())+ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(lep2LV->Pt(),lep2LV->Eta(),lep2LV->Phi(),lep2LV->M())).M()" \
+		-x "(ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(lep1LV->Pt(), lep1LV->Eta(), lep1LV->Phi(), lep1LV->M()) + ROOT::Math::LorentzVector<ROOT::Math::PtEtaPhiM4D<float>>(lep2LV->Pt(), lep2LV->Eta(), lep2LV->Phi(), lep2LV->M())).M()" \
 		--proxy-prefixes "#include <Math/LorentzVector.h>\n#include <Math/PtEtaPhiM4D.h>"
 	```
-	In this example is is necessary to tell HarryPlotter to import two header files in the proxy code.
+	In this example is is necessary to tell HarryPlotter to import two header files in the proxy code. Similarly, one could plot the `Delta R` between these LV's:
+	```bash
+	harry.py -i <file.root> -f <path/to/tree> --tree-draw-options proxy --x-bins <binning> \
+		-x ""ROOT::Math::VectorUtil::DeltaR((*lep1LV.obj.GetPtr()), (*lep2LV.obj.GetPtr()))" \
+		--proxy-prefixes "#include <Math/VectorUtil.h>"
+	```
 
 1. #### Running more complicated C++ code when iterating over trees:
+
+
+
+#### Troubleshooting
+
 
 
 ## Graphs
