@@ -60,16 +60,59 @@ There are two important use cases for this option:
 	In this example is is necessary to tell HarryPlotter to import two header files in the proxy code. Similarly, one could plot the `Delta R` between these LV's:
 	```bash
 	harry.py -i <file.root> -f <path/to/tree> --tree-draw-options proxy --x-bins <binning> \
-		-x ""ROOT::Math::VectorUtil::DeltaR((*lep1LV.obj.GetPtr()), (*lep2LV.obj.GetPtr()))" \
+		-x "ROOT::Math::VectorUtil::DeltaR((*lep1LV.obj.GetPtr()), (*lep2LV.obj.GetPtr()))" \
 		--proxy-prefixes "#include <Math/VectorUtil.h>"
 	```
 
 1. #### Running more complicated C++ code when iterating over trees:
 
+	The parameter `--proxy-prefixes` can take any C++ code, that can be added to the header file created by the `TTree::MakeProxy` function. A common use case for the need of more complicated structures could be the case, when scale factors or weights have to be read in from external histograms based on values of branches in a tree while iterating over this tree. A solution could be to write a class which reads in the histograms and provides the scale factors:
+	```c++
+	#pragma once
 
+	#include <string>
+	#include <TFile.h>
+	#include <TH1.h>
+	
+	class ScaleFactors
+	{
+	public:
+		ScaleFactors(std::string filename)
+		{
+			// read in histogram(s) here
+			// histogram = ...
+		}
+		
+		double GetScaleFactor(double pt)
+		{
+			double scaleFactor = 1.0;
+			
+			// find bin corresponding to "pt" in the histogram
+			// extract and return the scale factor from bin content(s)
+			
+			return scaleFactor;
+		}
+	
+	private:
+		TH1* histogram = nullptr;
+	};
+	```
+	Then a possible plotting command could look like this:
+	```bash
+	harry.py -i <file.root> -f <path/to/tree> --tree-draw-options proxy --x-bins <binning> \
+		-x ... -w scaleFactors.GetScaleFactor(lep1LV->Pt())" \
+		--proxy-prefixes "#include <path/to/header.h>\nScaleFactors scaleFactors(\"path/to/file.root\");"
+	```
+	In case it is necessary to read in more than one object based on an instance of the same class, one can put `HASH_NAME` into the names of variables in order to make them unique and avoid compiler problems.
+	```bash
+	harry.py -i <file.root> -f <path/to/tree> --tree-draw-options proxy --x-bins <binning> \
+		-x ... -w scaleFactors_HASH_NAME.GetScaleFactor(lep1LV->Pt())" \
+		--proxy-prefixes "#include <path/to/header.h>\nScaleFactors scaleFactors_HASH_NAME(\"path/to/file.root\");"
+	```
 
 #### Troubleshooting
-
+	
+In case of problems it is advised to look at the corresponding header (`proxy_*.h`) and source (`proxy_*.C`) files created by HarryPlotter. Usually compiler problems are solvable after understanding the problem in these files containing C++ code.
 
 
 ## Graphs
