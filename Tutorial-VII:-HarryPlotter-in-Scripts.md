@@ -32,6 +32,19 @@ You can even add more arguments from HarryPlotter to this call in case you want 
 
 Re-plotting this way of course only works when the input files are still available (at the same location) and *if the interface to HarryPlotter (program arguements)* and the internal logics/behaviour *do not change over time*. In order to keep this functionality reasonably working it is adviced for developers to *maintain backward compatibility wherever possible.*
 
+It is possible to provide the content of JSON files directly as value for the `-j` option. As an example,
+```bash
+harry.py -i gaussians.root -f gaussians -x var1
+```
+is equivalent to
+```bash
+harry.py -j '{"files": ["gaussians.root"], "folders": ["gaussians"], "x_expressions": ["var1"]}'
+```
+This offers the possibility to edit JSON files on-the-fly, e.g. via
+```bash
+harry.py -j "`sed -e \"s@var1@var2@g\" plots/var1.json`"
+```
+
 When using [webplotting](https://github.com/artus-analysis/Artus/wiki/Web-Plotting) (`--www`), HarryPlotter saves outputs in a folder structure containing the current date. (This behaviour can also be overwritten, see `-h`.) This is a very easy way to archieve plots that should later go into scientific documents (theses, papers, ...)
 
 
