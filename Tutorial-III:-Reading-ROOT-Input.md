@@ -119,6 +119,8 @@ There are two important use cases for this option:
 	
 In case of problems it is advised to look at the corresponding header (`proxy_*.h`) and source (`proxy_*.C`) files created by HarryPlotter. Usually compiler problems are solvable after understanding the problem in these files containing C++ code.
 
+The code is compiled by ROOT's internal compiler. Therefore it might be, that not all standard C++ features are available. Especially linking against external libraries might be challenging.
+
 
 ## Graphs
 

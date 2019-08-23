@@ -170,6 +170,15 @@ There are many more options. Look at them with `-h`.
 
 # Implementing new analysis modules
 
+## Design idea of HarryPlotter
+
+HarryPlotter is constructed in a way that every run of the main execuable, e.g. [`harry.py`](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/harry.py) produces just one plot (which can be saved in multiple, but equivalent, file formats).
+
+By design there is no interface to put in or take out data from plots, e.g. in the form of ROOT histograms or trees. HarryPlotter must read in information in input modules (from files) and can write out information in plot modules (into files). It cannot read in ROOT objects from memory and it is not possible to read ROOT objects from HarryPlotter's memory from outside.
+
+However, actions on ROOT objects or any internal data of plots can be performed in analysis modules and there is almost unlimited flexibility to do so. This has the advantage, that analyses, for which modules exist, can be performed by invoking simple bash commands without writing any new code. There is a clear and well-defined interface.
+
+
 ## Accessing Inputs
 
 ## Saving outputs
