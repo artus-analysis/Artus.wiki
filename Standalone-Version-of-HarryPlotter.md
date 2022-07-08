@@ -1,6 +1,6 @@
 # Light-weight CMSSW Environment
 
-## CMSSW_7_4_7 with ROOT 6.02/05
+## CMSSW_7_4_7 with ROOT 6.02/05 **CHECKOUT SCRIPT CURRENTLY BROKEN DUE TO MERGE CONFLICTS**
 
 To check out (and compile) the environment, please run
 ```bash
@@ -15,7 +15,7 @@ source CMSSW_7_4_7/src/Artus/HarryPlotter/scripts/setup_harry_cmssw747.sh
 ```
 The command needs to be executed in this directory, because `cmsenv` needs to be called in `CMSSW_7_4_7/src/`.
 
-## CMSSW_9_2_11 with ROOT 6.08/07
+## CMSSW_9_2_11 with ROOT 6.08/07 **CHECKOUT SCRIPT CURRENTLY BROKEN DUE TO MERGE CONFLICTS**
 
 To check out (and compile) the environment, please run
 ```bash
